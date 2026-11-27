@@ -72,7 +72,7 @@ int main()
     log_to_file(log_data, "INITIALIZED WINDOW\n");
 
     // Initialize main UI
-    ui_lord *ui_central = initialize_ui_lord(prog_params_data, draw_data->default_font_size);
+    ui_lord *ui_central = initialize_ui_lord(prog_params_data, draw_data->default_font_size, world_params_data);
 
     raw_log_to_file(log_data, LOGS_BARRIERS);
     log_to_file(log_data, "STARTED APP\n");
@@ -92,7 +92,7 @@ int main()
         draw_world_graphics(wrl, prog_params_data, world_params_data);
 
         update_ui_lord(ui_central, world_params_data, prog_params_data, wrl);
-        draw_ui_lord(ui_central);
+        draw_ui_lord(ui_central, world_params_data);
 
         update_mouse_press(wrl, world_params_data, prog_params_data, ui_central);
 

@@ -74,13 +74,13 @@ Press `Lmb` to start square selecting, move mouse to end square position and pre
 |   |
 │   └── src/                
 |       |
-│       └── main.c          # Core logic: initialization, drawing, selecting...
+│       └── main.c          # Core logic: initialization, drawing...
 |       |
 |       └── include/, run/
 |                   |
 |                   └── datalord.h/c # Initialization and undefining datalords - containers for
 |                   |                   service data from all program
-|                   └── updatelord.h/c # Updating manager
+|                   └── updatelord.h/c # Updating manager - objects, selection...
 |                   |
 |                   └── dwarves.h/c # Dwarves updating logic
 |                   └── generate.h/c # Creating world structures

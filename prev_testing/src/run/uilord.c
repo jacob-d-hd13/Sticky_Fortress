@@ -2,7 +2,7 @@
 #include "draw.h"
 #include <raylib.h>
 
-ui_lord *initialize_ui_lord(prog_params_data_lord *prog_params_data, int default_font_size)
+ui_lord *initialize_ui_lord(prog_params_data_lord *prog_params_data, int default_font_size, world_params_data_lord *world_params_data)
 {
     Color ui_pannels_back = (Color){0, 0, 0, 185};
 
@@ -28,9 +28,9 @@ ui_lord *initialize_ui_lord(prog_params_data_lord *prog_params_data, int default
 
     gui_text dwarves_selected_list_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 10), .start_coords.x = dwarves_selected_text.start_coords.x, .start_coords.y = dwarves_selected_text.start_coords.y + 40, .font_size = default_font_size - 13, .font_color = WHITE};
 
-    gui_button selecting_mode_switch_button = {.start_coords.x = 200, .start_coords.y = 25, .canv_size_coords.x = 120, .canv_size_coords.y = 20, .background_color = BLUE, .text = (char *)calloc(prog_params_data->text_buffer_size, 1), .font_color = WHITE, .font_size = default_font_size - 5, .is_downed = false};
-    gui_button pause_switch_button = {.start_coords.x = frame_info.start_coords.x + 5, .start_coords.y = frame_info.start_coords.y + 75, .canv_size_coords.x = 120, .canv_size_coords.y = 20, .background_color = BLUE, .text = (char *)calloc(prog_params_data->text_buffer_size, 1), .font_color = WHITE, .font_size = default_font_size - 5, .is_downed = false};
-    gui_button dwarves_selected_list_switch_button = {.start_coords.x = dwarves_selected_text.start_coords.x, .start_coords.y = dwarves_selected_text.start_coords.y + 5, .canv_size_coords.x = 12, .canv_size_coords.y = 16, .background_color = BLUE, .text = (char *)calloc(prog_params_data->text_buffer_size, 1), .font_color = WHITE, .font_size = default_font_size - 4, .is_downed = false};
+    gui_button selecting_mode_switch_button = {.start_coords.x = 200, .start_coords.y = 25, .canv_size_coords.x = 120, .canv_size_coords.y = 20, .background_color = BLACK, .text = (char *)calloc(prog_params_data->text_buffer_size, 1), .font_color = BLUE, .font_size = default_font_size - 5, .is_downed = false, .is_showing = true};
+    gui_button pause_switch_button = {.start_coords.x = frame_info.start_coords.x + 5, .start_coords.y = frame_info.start_coords.y + 75, .canv_size_coords.x = 120, .canv_size_coords.y = 20, .background_color = BLACK, .text = (char *)calloc(prog_params_data->text_buffer_size, 1), .font_color = BLUE, .font_size = default_font_size - 5, .is_downed = false, .is_showing = true};
+    gui_button dwarves_selected_list_switch_button = {.start_coords.x = dwarves_selected_text.start_coords.x, .start_coords.y = dwarves_selected_text.start_coords.y + 5, .canv_size_coords.x = 12, .canv_size_coords.y = 16, .background_color = BLACK, .text = (char *)calloc(prog_params_data->text_buffer_size, 1), .font_color = BLUE, .font_size = default_font_size - 4, .is_downed = false, .is_showing = true};
 
     ui_lord *uil = malloc(sizeof(ui_lord));
     uil->all_gui_pannels = malloc(sizeof(gui_pannel) * 10);
@@ -125,11 +125,11 @@ void update_ui_buttons(ui_lord *uil, prog_params_data_lord *prog_params_data)
 
     if (uil->all_gui_buttons[2].is_downed)
     {
-        sprintf(uil->all_gui_buttons[2].text, "-\n");
+        sprintf(uil->all_gui_buttons[2].text, "+\n");
     }
     else
     {
-        sprintf(uil->all_gui_buttons[2].text, "+\n");
+        sprintf(uil->all_gui_buttons[2].text, "-\n");
     }
 }
 
@@ -139,7 +139,7 @@ void update_ui_lord(ui_lord *uil, world_params_data_lord *world_params_data, pro
     update_ui_buttons(uil, prog_params_data);
 }
 
-void draw_ui_lord(ui_lord *uil)
+void draw_ui_lord(ui_lord *uil, world_params_data_lord *world_params_data)
 {
     for (int x = 0; x < 4; x++)
     {
@@ -153,6 +153,8 @@ void draw_ui_lord(ui_lord *uil)
 
     for (int z = 0; z < 3; z++)
     {
-        draw_gui_button(uil->all_gui_buttons[z]);
+        if (uil->all_gui_buttons[z].is_showing) {
+            draw_gui_button(uil->all_gui_buttons[z]);
+        }
     }
 }

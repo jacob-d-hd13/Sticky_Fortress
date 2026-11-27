@@ -221,7 +221,7 @@ void update_dwarf(world *wrl, coord map_size, dwarf *dw, int timer, world_params
 
         if (timer % 10 == 0) // Moving and eating
         {
-            if (dw->moving_state == UNTARGET_MOVING && rand() % 10 > 4) // Random moving
+            if (dw->moving_state == UNTARGET_MOVING && rand() % 10 > 7) // Random moving
             {
                 switch (random_for_move)
                 {

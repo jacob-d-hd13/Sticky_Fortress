@@ -69,6 +69,7 @@ typedef struct
     Color font_color;
 
     bool is_downed;
+    bool is_showing;
 } gui_button;
 
 typedef struct
