@@ -5,6 +5,12 @@
 
 #define cell_id_in_map(x, y, map_size_x) ((x) + ((map_size_x) * (y)))
 
+#define VERSION "0.0.3"
+
+#define TARGET_FPS 60
+
+#define LOGS_BARRIERS "---------------------------------------------------------------\n"
+
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>

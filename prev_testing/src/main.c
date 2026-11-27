@@ -11,12 +11,6 @@
 #include "draw.h"
 #include "updatelord.h"
 
-#define VERSION "0.0.2"
-
-#define TARGET_FPS 60
-
-#define LOGS_BARRIERS "---------------------------------------------------------------\n"
-
 int main()
 {
     SetTraceLogLevel(LOG_NONE); // For delete all raylib's sys logs
