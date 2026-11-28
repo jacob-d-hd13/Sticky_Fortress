@@ -8,7 +8,7 @@
 
 Clone of dwarf fortress on C with using Raylib - fast, clear, easy to scale. 
 
-![alt text](./prev_testing/images/game_working.png)
+![alt text](./prev_testing/resources/images/game_working.png)
 
 ## Features
 

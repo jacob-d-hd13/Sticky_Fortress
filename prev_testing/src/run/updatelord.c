@@ -46,7 +46,7 @@ void update_game_objects(world *wrl, prog_params_data_lord *prog_params_data, wo
     {
         if (wrl->dwarves[x].is_alive == true && !prog_params_data->is_paused)
         {
-            update_dwarf(wrl, wrl->map_size, &wrl->dwarves[x], prog_params_data->timer, world_params_data, log_data);
+            update_dwarf(wrl, wrl->map_size, &wrl->dwarves[x], prog_params_data, world_params_data, log_data);
         }
     }
 
@@ -143,7 +143,7 @@ void button_press_check(world *wrl, prog_params_data_lord *prog_params_data, ui_
         if (prog_params_data->mouse_position.x > uil->all_gui_buttons[z].start_coords.x && prog_params_data->mouse_position.y > uil->all_gui_buttons[z].start_coords.y && prog_params_data->mouse_position.x < uil->all_gui_buttons[z].start_coords.x + uil->all_gui_buttons[z].canv_size_coords.x && prog_params_data->mouse_position.y < uil->all_gui_buttons[z].start_coords.y + uil->all_gui_buttons[z].canv_size_coords.y)
         {
             uil->all_gui_buttons[z].is_downed = !uil->all_gui_buttons[z].is_downed;
-            prog_params_data->if_square_selecting_active = false;
+            prog_params_data->is_square_selecting_active = false;
             prog_params_data->square_selecting_freeze = 30;
         }
     }
@@ -162,9 +162,9 @@ void update_mouse_press(world *wrl, world_params_data_lord *world_params_data, p
         {
             if (prog_params_data->square_selecting_freeze == 0)
             {
-                prog_params_data->if_square_selecting_active = !prog_params_data->if_square_selecting_active;
+                prog_params_data->is_square_selecting_active = !prog_params_data->is_square_selecting_active;
 
-                if (prog_params_data->if_square_selecting_active)
+                if (prog_params_data->is_square_selecting_active)
                 {
                     prog_params_data->square_selecting_start_cell_coords = prog_params_data->mouse_position;
                     wrl->map[cell_id_in_map((prog_params_data->square_selecting_start_cell_coords.x / prog_params_data->rect_size.x), (prog_params_data->square_selecting_start_cell_coords.y / prog_params_data->rect_size.y), wrl->map_size.x)].is_selected = true;
@@ -201,10 +201,29 @@ void update_mouse_press(world *wrl, world_params_data_lord *world_params_data, p
                 wrl->map[cell_id_in_map((prog_params_data->mouse_position.x / prog_params_data->rect_size.x), (prog_params_data->mouse_position.y / prog_params_data->rect_size.y), wrl->map_size.x)].is_selected = false;
             }
         }
-        else if (IsKeyDown(KEY_ESCAPE))
+    }
+    else if (prog_params_data->is_object_menu_opening_mode_on && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+    {
+        landscape_cell clicked_cell = wrl->map[cell_id_in_map((prog_params_data->mouse_position.x / prog_params_data->rect_size.x), (prog_params_data->mouse_position.y / prog_params_data->rect_size.y), wrl->map_size.x)];
+
+        if (clicked_cell.is_occupied)
         {
-            prog_params_data->if_square_selecting_active = false;
-            deselect_all_world_map(wrl, world_params_data);
+            for (int x = 0; x < world_params_data->start_dwarves_number; x++)
+            {
+                if (wrl->dwarves[x].coords.x == clicked_cell.l_coord.x && wrl->dwarves[x].coords.y == clicked_cell.l_coord.y) {
+                    uil->is_object_menu_opened = true;
+                    uil->dwarf_opened_menu = &wrl->dwarves[x];
+                }
+            }
         }
     }
+
+    if (IsKeyDown(KEY_ESCAPE))
+    {
+        prog_params_data->is_square_selecting_active = false;
+        deselect_all_world_map(wrl, world_params_data);
+        uil->is_object_menu_opened = false;
+    }
+
+    prog_params_data->is_object_menu_opening_mode_on = !prog_params_data->is_selecting_mode_on;
 }

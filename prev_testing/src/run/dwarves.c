@@ -185,7 +185,7 @@ bool find_nearest_food(world *wrl, dwarf *dw, world_params_data_lord *world_para
     return false;
 }
 
-void update_dwarf(world *wrl, coord map_size, dwarf *dw, int timer, world_params_data_lord *world_params_data, log_data_lord *log_data) // Updating dwarf
+void update_dwarf(world *wrl, coord map_size, dwarf *dw, prog_params_data_lord *prog_params_data, world_params_data_lord *world_params_data, log_data_lord *log_data) // Updating dwarf
 {
     int random_for_move = rand() % 5;
 
@@ -219,7 +219,7 @@ void update_dwarf(world *wrl, coord map_size, dwarf *dw, int timer, world_params
             dw->moving_state = DIED;
         }
 
-        if (timer % 10 == 0) // Moving and eating
+        if (prog_params_data->timer % 10 == 0) // Moving and eating
         {
             if (dw->moving_state == UNTARGET_MOVING && rand() % 10 > 7) // Random moving
             {
@@ -262,7 +262,7 @@ void update_dwarf(world *wrl, coord map_size, dwarf *dw, int timer, world_params
             }
         }
 
-        if (timer % 1 == 0 && dw->is_alive == true)
+        if (prog_params_data->timer % 1 == 0 && dw->is_alive == true)
         {
             dw->hunger += (rand() % 10) / (float)(1 + rand() % 200);
 
@@ -291,7 +291,7 @@ void update_dwarf(world *wrl, coord map_size, dwarf *dw, int timer, world_params
         }
         else if (is_enough_hunger_reached)
         {
-            if (timer > 20)
+            if (prog_params_data->timer > 20)
             {
                 dw->drawing_color = BLUE;
             }

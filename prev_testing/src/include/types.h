@@ -162,6 +162,9 @@ typedef struct
     gui_pannel *all_gui_pannels;
     gui_text *all_gui_text;
     gui_button *all_gui_buttons;
+
+    bool is_object_menu_opened;
+    dwarf *dwarf_opened_menu;
 } ui_lord;
 
 typedef struct
@@ -194,7 +197,8 @@ typedef struct
 
     bool is_selecting_mode_on;
 
-    bool if_square_selecting_active;
+    bool is_square_selecting_active;
+    bool is_object_menu_opening_mode_on;
     coord square_selecting_start_cell_coords;
     coord square_selecting_end_cell_coords;
     int square_selecting_freeze;
@@ -204,9 +208,10 @@ typedef struct
 
 typedef struct
 {
+    Font main_font;
     int default_font_size;
 
-    char *default_human_char;
+    char *default_dwarf_char;
     char *default_food_char;
 } draw_data_lord;
 

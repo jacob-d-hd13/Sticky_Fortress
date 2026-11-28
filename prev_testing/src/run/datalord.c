@@ -18,10 +18,8 @@ prog_params_data_lord *define_prog_params_data_lord()
     prog_params_data->timer_reset = 60;
 
     prog_params_data->is_selecting_mode_on = false;
-
-    prog_params_data->if_square_selecting_active = false;
-    prog_params_data->square_selecting_start_cell_coords;
-    prog_params_data->square_selecting_end_cell_coords;
+    prog_params_data->is_square_selecting_active = false;
+    prog_params_data->is_object_menu_opening_mode_on = !prog_params_data->is_selecting_mode_on;
     prog_params_data->square_selecting_freeze = 0;
 
     prog_params_data->mouse_position = (coord){0, 0};
@@ -52,9 +50,10 @@ draw_data_lord *define_draw_data_lord()
 {
     draw_data_lord *draw_data = malloc(sizeof(draw_data_lord));
 
-    draw_data->default_font_size = 23;
+    draw_data->default_font_size = 24;
+
     draw_data->default_food_char = "*";
-    draw_data->default_human_char = "&";
+    draw_data->default_dwarf_char = "&";
 
     return draw_data;
 }
@@ -77,6 +76,7 @@ void undefine_all_data_lords(prog_params_data_lord *prog_params_data, world_para
     free(prog_params_data);
     free(world_params_data->cells_selected);
     free(world_params_data);
+    UnloadFont(draw_data->main_font);
     free(draw_data);
     free(log_data);
 }
