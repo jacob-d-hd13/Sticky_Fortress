@@ -58,7 +58,7 @@ int main()
 
     SetExitKey(KEY_Q); // If active, window willn't close on ESC button
 
-    Image window_icon = LoadImage("./images/window_icon.png");    // Loading icon
+    Image window_icon = LoadImage("./resources/images/window_icon.png");    // Loading icon
     ImageFormat(&window_icon, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8); // Formatting icon
     ImageColorReplace(&window_icon, WHITE, BLANK);
     SetWindowIcon(window_icon);
