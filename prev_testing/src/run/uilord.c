@@ -16,24 +16,25 @@ ui_lord *initialize_ui_lord(prog_params_data_lord *prog_params_data, draw_data_l
     gui_text selected_cells_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 1), .start_coords.x = selected_cells_info.start_coords.x + 15, .start_coords.y = selected_cells_info.start_coords.y + 25, .font_size = draw_data->default_font_size, .font_color = GOLD};
     gui_text world_save_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 1), .start_coords.x = selected_cells_info.start_coords.x + 15, .start_coords.y = selected_cells_text.start_coords.y + 140, .font_size = draw_data->default_font_size - 5, .font_color = RED};
 
-    gui_pannel dwarves_info = {.start_coords.x = 0, .canv_size_coords.x = 400, .canv_size_coords.y = 850, .background_color = ui_pannels_back};
+    gui_pannel dwarves_info = {.start_coords.x = 0, .canv_size_coords.x = 300, .canv_size_coords.y = 850, .background_color = ui_pannels_back};
     dwarves_info.start_coords.y = prog_params_data->window_size.y - dwarves_info.canv_size_coords.y;
 
     gui_text dwarves_number_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 1), .start_coords.x = dwarves_info.start_coords.x + 5, .start_coords.y = dwarves_info.start_coords.y + 25, .font_size = draw_data->default_font_size, .font_color = GREEN};
     gui_text dwarves_selected_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 1), .start_coords.x = dwarves_info.start_coords.x + 5, .start_coords.y = dwarves_info.start_coords.y + 60, .font_size = draw_data->default_font_size, .font_color = GREEN};
 
-    gui_pannel frame_info = {.start_coords.x = prog_params_data->window_size.x - 200, .start_coords.y = prog_params_data->window_size.y - 150, .canv_size_coords.x = 200, .canv_size_coords.y = 150, .background_color = ui_pannels_back};
+    gui_pannel frame_info = {.start_coords.y = prog_params_data->window_size.y - 150, .canv_size_coords.x = 300, .canv_size_coords.y = 150, .background_color = ui_pannels_back};
+    frame_info.start_coords.x = prog_params_data->window_size.x - frame_info.canv_size_coords.x;
     gui_text frame_info_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 1), .start_coords.x = frame_info.start_coords.x + 5, .start_coords.y = frame_info.start_coords.y + 25, .font_size = draw_data->default_font_size - 5, .font_color = RED};
 
-    gui_text dwarves_selected_list_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 10), .start_coords.x = dwarves_selected_text.start_coords.x, .start_coords.y = dwarves_selected_text.start_coords.y + 30, .font_size = draw_data->default_font_size - 11, .font_color = WHITE};
+    gui_text dwarves_selected_list_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 10), .start_coords.x = dwarves_selected_text.start_coords.x, .start_coords.y = dwarves_selected_text.start_coords.y + 30, .font_size = draw_data->default_font_size - 9, .font_color = WHITE};
 
-    gui_pannel object_menu = {.start_coords.x = dwarves_info.canv_size_coords.x, .canv_size_coords.x = 350, .canv_size_coords.y = 450, .background_color = ui_pannels_back};
+    gui_pannel object_menu = {.start_coords.x = dwarves_info.canv_size_coords.x, .canv_size_coords.x = 350, .canv_size_coords.y = 250, .background_color = ui_pannels_back};
     object_menu.start_coords.y = prog_params_data->window_size.y - object_menu.canv_size_coords.y;
-    gui_text object_menu_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 1), .start_coords.x = object_menu.start_coords.x + 5, .start_coords.y = object_menu.start_coords.y + 10, .font_size = draw_data->default_font_size - 8, .font_color = WHITE};
+    gui_text object_menu_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 1), .start_coords.x = object_menu.start_coords.x + 5, .start_coords.y = object_menu.start_coords.y + 10, .font_size = draw_data->default_font_size - 6, .font_color = WHITE};
 
     gui_button selecting_mode_switch_button = {.start_coords.x = 200, .start_coords.y = 25, .canv_size_coords.x = 120, .canv_size_coords.y = 20, .background_color = BLACK, .text = (char *)calloc(prog_params_data->text_buffer_size, 1), .font_color = BLUE, .font_size = draw_data->default_font_size - 5, .is_downed = false, .is_showing = true};
     gui_button pause_switch_button = {.start_coords.x = frame_info.start_coords.x + 5, .start_coords.y = frame_info.start_coords.y + 75, .canv_size_coords.x = 120, .canv_size_coords.y = 20, .background_color = BLACK, .text = (char *)calloc(prog_params_data->text_buffer_size, 1), .font_color = BLUE, .font_size = draw_data->default_font_size - 5, .is_downed = false, .is_showing = true};
-    gui_button dwarves_selected_list_switch_button = {.start_coords.x = dwarves_selected_text.start_coords.x, .start_coords.y = dwarves_selected_text.start_coords.y + 5, .canv_size_coords.x = 12, .canv_size_coords.y = 16, .background_color = BLACK, .text = (char *)calloc(prog_params_data->text_buffer_size, 1), .font_color = BLUE, .font_size = draw_data->default_font_size - 4, .is_downed = true, .is_showing = true};
+    gui_button dwarves_selected_list_switch_button = {.start_coords.x = dwarves_selected_text.start_coords.x, .start_coords.y = dwarves_selected_text.start_coords.y + 5, .canv_size_coords.x = 12, .canv_size_coords.y = 16, .background_color = BLACK, .text = (char *)calloc(prog_params_data->text_buffer_size, 1), .font_color = BLUE, .font_size = draw_data->default_font_size - 4, .is_downed = false, .is_showing = true};
 
     ui_lord *uil = malloc(sizeof(ui_lord));
     uil->all_gui_pannels = malloc(sizeof(gui_pannel) * 10);
@@ -88,15 +89,7 @@ void update_ui_text(world *wrl, ui_lord *uil, world_params_data_lord *world_para
         {
             if (wrl->dwarves[x].is_alive == true)
             {
-                sprintf(uil->all_gui_text[7].text, "%s| #%s %s -- %.1f/%.1f", uil->all_gui_text[7].text, wrl->dwarves[x].game_id, wrl->dwarves[x].game_name, wrl->dwarves[x].hunger, wrl->dwarves[x].die_level_hunger);
-                if (wrl->dwarves[x].moving_state == UNTARGET_MOVING)
-                {
-                    sprintf(uil->all_gui_text[7].text, "%s    [aimless movement]\n", uil->all_gui_text[7].text);
-                }
-                else if (wrl->dwarves[x].moving_state == TARGETING)
-                {
-                    sprintf(uil->all_gui_text[7].text, "%s    [movement to target]\n", uil->all_gui_text[7].text);
-                }
+                sprintf(uil->all_gui_text[7].text, "%s| #%s %s\n", uil->all_gui_text[7].text, wrl->dwarves[x].game_id, wrl->dwarves[x].game_name);
             }
         }
     }

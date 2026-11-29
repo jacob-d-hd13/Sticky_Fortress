@@ -50,7 +50,7 @@ draw_data_lord *define_draw_data_lord()
 {
     draw_data_lord *draw_data = malloc(sizeof(draw_data_lord));
 
-    draw_data->default_font_size = 24;
+    draw_data->default_font_size = 22;
 
     draw_data->default_food_char = "*";
     draw_data->default_dwarf_char = "&";

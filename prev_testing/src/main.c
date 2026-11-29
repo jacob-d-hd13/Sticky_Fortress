@@ -68,7 +68,7 @@ int main()
     // Initialize main UI
     ui_lord *ui_central = initialize_ui_lord(prog_params_data, draw_data, world_params_data);
 
-    draw_data->main_font = LoadFontEx("./resources/fonts/estandar.ttf", 32, NULL, 0); // Initializing font. Can't be added to define_draw_data_lord() because needs to be AFTER ui_lord init (IDK why?!?)
+    draw_data->main_font = LoadFontEx("./resources/fonts/sanchez.otf", 32, NULL, 0); // Initializing font. Can't be added to define_draw_data_lord() because needs to be AFTER ui_lord init (IDK why?!?)
 
     raw_log_to_file(log_data, LOGS_BARRIERS);
     log_to_file(log_data, "STARTED APP\n");

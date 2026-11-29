@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/language-C-blue" alt="C"/>
   <img src="https://img.shields.io/badge/dependencies-Raylib-brightgreen" alt="Raylib"/>
-  <img src="https://img.shields.io/badge/license-IDK-yellow" alt="???"/>
+  <img src="https://img.shields.io/badge/license-MIT-yellow" alt="???"/>
 </p>
 
 Clone of dwarf fortress on C with using Raylib - fast, clear, easy to scale. 
@@ -13,41 +13,28 @@ Clone of dwarf fortress on C with using Raylib - fast, clear, easy to scale.
 ## Features
 
 - **Map generation** - **procedurally generates** world with grass, mountains, water and objects: dwarves and food
-- **Autonomous dwarves** - they random moving, **finding food** and diyng without your control
+- **Autonomous dwarves** - they random moving, **finding food** and dying without your control
 - **Selecting and stats** - you can select any cells or objects and watch for world's **stats**
 - **Logging and world saving** - program writes main events with **timestamps** in **log files**. Before closing window data about world **cells** and **objects** writes in **world file**
 
 ## Build
-> At the moment program's `Makefile` works only on Linux.
+> Works only on linux.
 
-1) Clone this git repository:
-    ```sh
-    git clone https://github.com/fedor-pro/Sticky_Fortress.git
-    ```
-
-2) Install raylib following these instructions:
-    ```
+1) First, install raylib following these instruction:  
     https://github.com/raysan5/raylib/wiki/Working-on-GNU-Linux
-    ```
 
-3) Navigate to the project directory:
-    ```sh
-    cd Sticky_Fortress/prevTesting
-    ```
+2) Execute in console: 
+```sh
+git clone https://github.com/fedor-pro/Sticky_Fortress.git
+cd Sticky_Fortress/prevTesting
+```
 
-4) Clean all compile results if they are with using `make`
-    ```sh
-    make clean
-    ```
-
-4) Build & run project using `make`
-    ```sh
-    make crun
-    ```
-    or, if you want save executable file:
-    ```sh
-    make crun
-    ```
+3) Run one of these commands in console:
+```sh
+make crun
+make run
+make clean
+```
 
 ### Common errors
 
@@ -94,3 +81,8 @@ Press `Lmb` to start square selecting, move mouse to end square position and pre
 |                   └── draw.h/c # Helper rendering functions
 |                   └── spawn.h/c # Stub module    
 ```
+## Credits
+
+- Built with **[raylib](https://github.com/raysan5/raylib)** (zlib license).
+
+Code is released under the MIT License (see [LICENSE](LICENSE)). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for raylib's and other licenses.
