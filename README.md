@@ -32,8 +32,8 @@ cd Sticky_Fortress/prevTesting
 3) Run one of these commands in console:
 ```sh
 make crun
-make run
-make clean
+make run # Save executable file
+make clean # Clean compilation results
 ```
 
 ### Common errors
@@ -84,5 +84,6 @@ Press `Lmb` to start square selecting, move mouse to end square position and pre
 ## Credits
 
 - Built with **[raylib](https://github.com/raysan5/raylib)** (zlib license).
+- Using "Sanchez" font in UI, downloaded from [www.1001freefonts.com](https://www.1001freefonts.com/sanchez.font).
 
-Code is released under the MIT License (see [LICENSE](LICENSE)). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for raylib's and other licenses.
+Code is released under the MIT License (see [LICENSE](LICENSE)). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for other licenses.
