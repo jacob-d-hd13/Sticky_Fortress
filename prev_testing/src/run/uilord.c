@@ -10,7 +10,7 @@ ui_lord *initialize_ui_lord(prog_params_data_lord *prog_params_data, draw_data_l
 
     gui_text mouse_coords_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 1), .start_coords.x = mouse_info.start_coords.x + 15, .start_coords.y = mouse_info.start_coords.y + 25, .font_size = draw_data->default_font_size, .font_color = RED};
 
-    gui_pannel selected_cells_info = {.start_coords.y = 0, .canv_size_coords.x = 300, .canv_size_coords.y = 210, .background_color = ui_pannels_back};
+    gui_pannel selected_cells_info = {.start_coords.y = 0, .canv_size_coords.x = 350, .canv_size_coords.y = 210, .background_color = ui_pannels_back};
     selected_cells_info.start_coords.x = prog_params_data->window_size.x - selected_cells_info.canv_size_coords.x;
 
     gui_text selected_cells_text = {.text = (char *)calloc(prog_params_data->text_buffer_size, 1), .start_coords.x = selected_cells_info.start_coords.x + 15, .start_coords.y = selected_cells_info.start_coords.y + 25, .font_size = draw_data->default_font_size, .font_color = GOLD};
