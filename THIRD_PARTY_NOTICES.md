@@ -25,6 +25,6 @@ applications, and to alter it and redistribute it freely, subject to the followi
   3. This notice may not be removed or altered from any source distribution.
 ```
 
-## Sanchez font for game's UI (prev_testing/resources/fonts/sanchez.otf)
+## Sanchez font for game's UI (prev_testing/resources/fonts/Sanchez.otf)
 
 Made by LatinoType (https://www.latinotype.com), downloaded from [www.1001freefonts.com](https://www.1001freefonts.com/sanchez.font).
